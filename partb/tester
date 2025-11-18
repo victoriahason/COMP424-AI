@@ -1,0 +1,8 @@
+#!/bin/bash
+
+output_file="agent_test.txt"
+
+for i in {1..20}
+do
+    echo "GAME ${i}: $(python -m referee agent randomagent -v 0)" | tee -a "$output_file"
+done
