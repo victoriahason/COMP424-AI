@@ -1,5 +1,9 @@
-class MCTS:
+## Just scaffolding - did not use this strategy in the end
+import defaultdict
+from referee.game import PlayerColor, Action, PlaceAction, Coord, Direction
+import copy
 
+class MCTS:
     def __init__(self):
         self.Q = defaultdict(int)  # total reward of each node
         self.N = defaultdict(int)  # total visit count for each node
@@ -83,14 +87,10 @@ class MCTS:
         return max(self.children[node], key=uct)
 
 
-
-from referee.game import PlayerColor, Action, PlaceAction, Coord
-import copy
-
 class Node:
     def __init__(self, board, parent):
         self.state = copy.deepcopy(board)
-        self.pa = null
+        self.pa = None
         self.parent = parent
         self.wins = 0
         self.visits = 0
@@ -213,30 +213,12 @@ class Agent:
         This method is called by the referee each time it is the agent's turn
         to take an action. It must always return an action object. 
         """
-        tree = Node(self.state, null) #at the begining the tree is just the given state
+        tree = Node(self.state, None) #at the begining the tree is just the given state
         for i in range(numberOfSimulations): #Instead of time remaining for now, change it after
-            leaf = select(tree)
-            child = expand(leaf)
-            result = simulate(child)
-            backpropagate(result,child)
-
-
-
-
-
-
-    
-
-
-
-        # Below we have hardcoded two actions to be played depending on whether
-        # the agent is playing as BLUE or RED. Obviously this won't work beyond
-        # the initial moves of the game, so you should use some game playing
-        # technique(s) to determine the best action to take.
-        match self._color:
-            case PlayerColor.RED:
-            case PlayerColor.BLUE:
-       
+            leaf = self.select(tree)
+            child = self.expand(leaf)
+            result = self.simulate(child)
+            self.backpropagate(result,child)
 
     def update(self, color: PlayerColor, action: Action, **referee: dict):
         """

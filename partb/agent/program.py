@@ -82,7 +82,7 @@ class Agent:
         #print(mycolour - oponentcolour)
         return mycolour - oponentcolour - count1
     
-    def getadjacentemptysquares(board):
+    def getadjacentemptysquares(self, board):
         directions = [Direction.Up, Direction.Down, Direction.Left, Direction.Right]
         for coord, colour in board:
             if colour == self.player:

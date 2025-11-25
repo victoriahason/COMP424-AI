@@ -91,18 +91,6 @@ class Node:
         pas = list(placeactions)
         return pas
     
-    def get_successors(self,color):
-        placeactions = set()
-        for square in self.get_adjacent_squares(self._board, personplaying):
-            for peice in PieceType(Enum):
-                new = create_piece(peice, origin = coord)
-                if all(c not in board for c in piece.coords):
-                    place_action.add(new)
-        
-        pas = list(placeactions)
-        return pas
-
-    
     def get_successor_states(self, pa, color):
         states = []
         possiblemoves = pa

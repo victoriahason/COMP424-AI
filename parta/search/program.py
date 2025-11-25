@@ -22,9 +22,6 @@ def heuristic(board, target):
 
     return (min((11-count1), (11-count2))/3)
 
-def heur2(board, target):
-    return min(abs((target.c)-(x.c)), abs((target.r)-(x.r)))
-
 def traceback(state):
     solution = []
     while state.parent is not None:
